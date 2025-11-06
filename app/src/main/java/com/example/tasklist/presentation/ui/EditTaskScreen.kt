@@ -113,7 +113,6 @@ fun EditTaskScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // 🔷 Карточка заголовка
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -134,7 +133,6 @@ fun EditTaskScreen(
                 )
             }
 
-            // 🌙 Карточка описания
             Card(
                 modifier = Modifier
                     .fillMaxWidth()

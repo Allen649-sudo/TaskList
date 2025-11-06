@@ -60,8 +60,8 @@ fun TaskCardScreen(
         items(tasks) { task ->
             val cardBrush = Brush.verticalGradient(
                 colors = listOf(
-                    Color(0xFFFFEFE0), // малиново-розовый
-                    Color(0xFFFFE6D1)  // нежный закатный беж
+                    Color(0xFFFFEFE0),
+                    Color(0xFFFFE6D1)
                 )
             )
 
@@ -71,7 +71,7 @@ fun TaskCardScreen(
                     .shadow(8.dp, RoundedCornerShape(16.dp))
                     .border(
                         width = 1.dp,
-                        color = Color(0xFFFFEAF3), // лёгкий контур
+                        color = Color(0xFFFFEAF3),
                         shape = RoundedCornerShape(16.dp)
                     )
                     .clickable { onEditText(task) },
@@ -92,7 +92,7 @@ fun TaskCardScreen(
                             Text(
                                 text = task.title.orEmpty(),
                                 fontSize = 20.sp,
-                                color = Color(0xFF8B1A30), // тёплый винный оттенок для текста
+                                color = Color(0xFF8B1A30),
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )

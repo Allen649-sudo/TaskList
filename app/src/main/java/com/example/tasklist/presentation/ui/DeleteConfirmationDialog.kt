@@ -45,7 +45,6 @@ fun DeleteConfirmationDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true)
     ) {
-        // Малиново-закатный градиент
         val gradient = Brush.verticalGradient(
             colors = listOf(
                 Color(0xFFFFD9BB), // яркий малиновый
@@ -54,7 +53,6 @@ fun DeleteConfirmationDialog(
             )
         )
 
-        // Card как контейнер диалога
         Card(
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
@@ -69,7 +67,6 @@ fun DeleteConfirmationDialog(
                     .padding(horizontal = 20.dp, vertical = 18.dp),
                 horizontalAlignment = Alignment.Start
             ) {
-                // Заголовок
                 Text(
                     text = message,
                     fontSize = 20.sp,
@@ -85,13 +82,11 @@ fun DeleteConfirmationDialog(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
-                // Кнопки
                 Row(
                     modifier = Modifier
                         .fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    // Отмена — прозрачная кнопка с белой рамкой
                     TextButton(
                         onClick = onDismiss,
                         modifier = Modifier
@@ -108,7 +103,6 @@ fun DeleteConfirmationDialog(
 
                     Spacer(modifier = Modifier.width(8.dp))
 
-                    // Подтвердить — более яркая кнопка (контраст)
                     Button(
                         onClick = {
                             onConfirm()

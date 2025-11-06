@@ -1,8 +1,15 @@
 package com.example.tasklist.presentation.ui
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -11,7 +18,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun SpriteAnimation(
-    frames: List<Int>, // Список кадров (ресурсы drawables)
+    frames: List<Int>, // Список кадров
     frameDuration: Long = 100L, // Время одного кадра в мс
     modifier: Modifier = Modifier,
     imageSize: Int = 200, // Размер анимации

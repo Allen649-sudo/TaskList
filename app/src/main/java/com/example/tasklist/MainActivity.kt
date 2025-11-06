@@ -15,8 +15,6 @@ import androidx.core.app.ActivityCompat
 import com.example.tasklist.ui.theme.TaskListTheme
 import androidx.navigation.compose.rememberNavController
 import com.example.tasklist.presentation.navigation.TaskNavigation
-import com.example.tasklist.ui.theme.DarkColorPalette
-import com.example.tasklist.ui.theme.LightColorPalette
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -26,7 +24,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        createNotificationChannel() // ВНЕ setContent {}
+        createNotificationChannel()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ActivityCompat.checkSelfPermission(
@@ -47,12 +45,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             TaskListTheme {
                 val isSystemInDarkTheme = isSystemInDarkTheme()
-                val colors = if (isSystemInDarkTheme) DarkColorPalette else LightColorPalette
-
                 val navController = rememberNavController()
-                MaterialTheme(colorScheme = colors) {
                     TaskNavigation(navController)
-                }
             }
         }
     }

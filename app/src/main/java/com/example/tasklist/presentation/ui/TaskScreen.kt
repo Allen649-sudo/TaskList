@@ -61,9 +61,9 @@ fun TaskScreen(
 
     val gradientBrush = Brush.verticalGradient(
         colors = listOf(
-            Color(0xFFFF4E78), // яркий малиновый
-            Color(0xFFFFA07A), // персиковый свет заката
-            Color(0xFFFFD8B1)  // нежное золото на горизонте
+            Color(0xFFFF4E78),
+            Color(0xFFFFA07A),
+            Color(0xFFFFD8B1)
         )
     )
 
@@ -125,7 +125,6 @@ fun TaskScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // ⏰ Кнопка выбора времени
         Button(
             onClick = {
                 val calendar = Calendar.getInstance()
@@ -165,7 +164,7 @@ fun TaskScreen(
             DeleteConfirmationDialog(
                 onConfirm = {
                     taskToDelete?.let { viewModel.deleteTask(it) }
-                    playAnimation = true // запускаем анимацию удаления
+                    playAnimation = true
                 },
                 onDismiss = {
                     viewModel.cancelDelete()
